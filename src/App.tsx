@@ -6,7 +6,7 @@ function App() {
   return (
     <LanguageProvider>
       <div className="cosmic-bg relative">
-        <Starfield />
+        {/* <Starfield /> */}
         <div className="relative z-10">
           <Landing />
         </div>

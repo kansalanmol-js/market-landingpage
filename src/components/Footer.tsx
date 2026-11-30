@@ -8,7 +8,7 @@ import {
   MdOutlineMarkChatUnread,
   MdTrendingUp,
 } from "react-icons/md";
-import { useLanguage } from "../../context/LanguageContext";
+import { useLanguage } from "../context/LanguageContext";
 
 const INSTAGRAM_CARDS = [
   {
