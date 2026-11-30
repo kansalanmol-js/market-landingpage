@@ -1,47 +1,29 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
-
-export type Language = "en" | "hi";
+import { createContext, useContext, useState, type ReactNode } from "react";
+import { translate, type Language } from "../utils/Lang";
 
 interface LanguageContextType {
   lang: Language;
-  setLang: (lang: Language) => void;
   toggleLang: () => void;
+  tr: (text: string) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType>({
   lang: "en",
-  setLang: () => {},
   toggleLang: () => {},
+  tr: (text) => text,
 });
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [lang, setLangState] = useState<Language>(() => {
-    if (typeof window === "undefined") return "en";
-    const saved = localStorage.getItem("app_lang");
-    return saved === "hi" || saved === "en" ? saved : "en";
-  });
-
-  const setLang = (newLang: Language) => {
-    setLangState(newLang);
-    localStorage.setItem("app_lang", newLang);
-  };
+  const [lang, setLang] = useState<Language>("en");
 
   const toggleLang = () => {
-    setLang(lang === "en" ? "hi" : "en");
+    setLang((prev) => (prev === "en" ? "hi" : "en"));
   };
 
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
+  const tr = (text: string) => translate(text, lang);
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, toggleLang }}>
+    <LanguageContext.Provider value={{ lang, toggleLang, tr }}>
       {children}
     </LanguageContext.Provider>
   );
