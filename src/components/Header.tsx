@@ -17,7 +17,7 @@ export default function Header() {
           <p className="text-[10px] font-extrabold tracking-[0.22em] text-(--pink) uppercase">
             {tr("Welcome to the")}
           </p>
-          <p className="font-display text-base font-bold tracking-tight text-(--ink) sm:text-base">
+          <p className="font-display text-base font-bold tracking-tight text-(--ink) md:text-lg">
             {tr("Market Genius Community")}
           </p>
         </div>

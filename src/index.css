@@ -72,11 +72,15 @@
   box-shadow: 0 8px 24px rgba(255, 76, 155, 0.32);
 }
 
-/* Surface card styling */
-.surface-card {
-  background: linear-gradient(180deg, rgba(33, 20, 66, 0.92) 0%, rgba(28, 17, 64, 0.88) 100%);
-  border: 1px solid var(--line);
-  border-radius: 20px;
+/* Translucent glass card styling */
+@layer components {
+  .surface-card {
+    background: rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
 }
 
 /* Marquee ticker animation */
