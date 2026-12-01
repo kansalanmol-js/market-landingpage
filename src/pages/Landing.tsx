@@ -59,23 +59,23 @@ const Landing = () => {
 
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-337.5 flex-col px-4 sm:px-6 lg:px-8">
-      <Header />
-      {/* <MarqueeTicker /> */}
+      <Header market={activeMarket} />
+      <MarqueeTicker />
 
-      {/* <main className="w-full flex-1 py-6">
-        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_480px]">
+      <main className="w-full flex-1 py-6">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_550px]">
           <div className="flex min-w-0 flex-col gap-6">
             <MarketTabs active={activeMarket} onChange={setActiveMarket} />
             {renderMainContent(activeMarket)}
           </div>
 
-          <aside className="flex flex-col gap-5 lg:sticky lg:top-6">
+          <aside className="flex flex-col gap-5 lg:sticky ">
             {renderSidebar(activeMarket)}
           </aside>
         </div>
-      </main> */}
+      </main>
 
-      {/* <Footer /> */}
+      <Footer />
     </div>
   );
 };

@@ -17,7 +17,7 @@ export default function HelpCard({ market }: { market: MarketType }) {
   const { tr } = useLanguage();
 
   return (
-    <section className="px-1">
+    <section className="px-1 border-t border-(--line) pt-4">
       <h2 className="font-display mb-1 text-base font-bold text-(--ink)">
         {tr("Need help?")}
       </h2>

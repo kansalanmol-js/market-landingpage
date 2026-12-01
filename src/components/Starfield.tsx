@@ -45,6 +45,13 @@ export default function Starfield() {
       twinkle: Math.random() * 0.02 + 0.005,
     }));
 
+    const staticStars = Array.from({ length: 140 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 1.1 + 0.3,
+      alpha: Math.random() * 0.55 + 0.15,
+    }));
+
     const shooters: ShootingStar[] = [];
 
     const draw = () => {
@@ -63,6 +70,13 @@ export default function Starfield() {
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(247, 243, 255, ${s.alpha.toFixed(2)})`;
+        ctx.fill();
+      }
+
+      for (const st of staticStars) {
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(247, 243, 255, ${st.alpha})`;
         ctx.fill();
       }
 

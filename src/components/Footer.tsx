@@ -102,7 +102,7 @@ export default function Footer() {
   return (
     <footer className="mt-10 pt-8 pb-12 border-t border-(--line)">
       {/* Community Header */}
-      <h2 className="font-display mb-5 text-base font-bold text-(--ink) md:text-xl">
+      <h2 className="font-display mb-5 text-base font-bold text-(--ink) md:text-md">
         {tr("Stay close to the community")}
       </h2>
 
@@ -114,11 +114,11 @@ export default function Footer() {
             href={card.href}
             target="_blank"
             rel="noreferrer"
-            className="surface-card  flex flex-wrap items-center justify-between gap-3 px-5 py-6 transition duration-200 hover:-translate-y-0.5 hover:border-(--pink)/70 bg-(--pink)/10 hover:ring-1 hover:ring-(--pink)/90"
+            className="surface-card  flex flex-wrap items-center justify-between gap-3 px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:border-(--pink)/70 bg-(--pink)/5 hover:ring-1 hover:ring-(--pink)/90"
           >
             <div className="flex min-w-0 items-center gap-3.5">
               {/* Instagram gradient ring + rotating icon on hover */}
-              <div className="rounded-full bg-linear-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] p-0.5 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-6">
+              <div className="rounded-full bg-linear-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] p-0.5">
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#160b33] text-white">
                   <FaInstagram className="text-xl" />
                 </div>
@@ -131,12 +131,12 @@ export default function Footer() {
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="inline-flex items-center rounded-xl bg-linear-to-r from-[#d946ef] via-[#ec4899] to-[#f97316] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition group-hover:brightness-110">
+              <span className="inline-flex items-center rounded-xl bg-linear-to-r from-[#962FBF] via-[#D62976] to-[#f97316] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition group-hover:brightness-110">
                 {tr(card.cta)}
               </span>
 
               <div className="hidden shrink-0 rounded-lg bg-white p-1.5 text-[#120a2a] sm:block">
-                <BsQrCode className="text-4xl" />
+                <BsQrCode className="text-5xl" />
               </div>
             </div>
           </a>
@@ -153,9 +153,9 @@ export default function Footer() {
               href={item.href}
               target="_blank"
               rel="noreferrer"
-              className="surface-card group flex items-center gap-3.5 px-4 py-3 transition duration-200 hover:border-(--pink)/70 hover:bg-(--pink)/10 hover:ring-1 hover:ring-(--pink)/90"
+              className="surface-card group flex items-center gap-3.5 px-4 py-3 transition duration-200 hover:border-(--pink)/70 hover:bg-(--pink)/10 hover:ring-1 hover:ring-(--pink)/90 hover:-translate-y-0.5  "
             >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#ff59b6] to-[#9b55ec] text-white shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-6">
+              <div className="flex h-11 w-12 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-[#ff59b6] to-[#9b55ec] text-white shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-6">
                 <Icon className="text-xl" />
               </div>
 
@@ -174,7 +174,7 @@ export default function Footer() {
       <div className="grid grid-cols-2 gap-8 border-t border-(--line) pt-8 md:grid-cols-[1.5fr_1fr_1fr]">
         <div className="col-span-2 md:col-span-1">
           <div className="mb-3 flex items-center gap-2.5">
-            <img src="/headerIcon.webp" alt="Market Genius" className="h-10 w-10 rounded-lg object-contain" />
+            <img src="/headerIcon.webp" alt="Market Genius" className="h-10 w-10 rounded-full object-contain" />
             <span className="font-display text-base font-bold tracking-wide text-(--ink) uppercase">
               Market Genius
             </span>
@@ -229,11 +229,17 @@ export default function Footer() {
       </div>
 
       {/* Sub-footer & Disclaimer */}
-      <div className="mt-8 border-t border-(--line) pt-6 text-xs leading-relaxed text-(--dim)">
+      <div className="mt-8 border-t border-(--line) pt-6 text-sm leading-relaxed text-(--dim)">
         <div className="mb-3 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-          <span className="font-semibold text-(--muted)">
-            Presented by <span className="font-bold text-(--ink)">Booming Bulls Academy</span>
-          </span>
+          <div className="font-semibold text-(--muted) flex items-center gap-1">
+            <span>Presented by</span>
+            <div className="flex items-center gap-2">
+              <img src="/headerIcon.webp" alt="Market Genius" className="h-10 w-10 rounded-full object-contain" />
+              <span className="font-bold text-(--ink) transition hover:text-(--ink) hover:underline hover:decoration-(--pink) hover:underline-offset-4">Booming Bulls Academy</span>
+            </div>
+          </div>
+
+
           <span>
             Copyright &copy; 2026 Booming Bulls For Education and Learning Services co. All rights reserved.
           </span>

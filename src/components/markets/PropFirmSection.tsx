@@ -1,5 +1,5 @@
 import { MdTrendingUp } from "react-icons/md";
-import { CopyBox, NumberedCard, TelegramPill } from "../ui/MarketBlocks";
+import HeroTrendGraph, { CopyBox, NumberedCard, TelegramPill } from "../ui/MarketBlocks";
 
 const PROP_STEPS = [
   {
@@ -27,12 +27,13 @@ const PROP_SPECS = [
 
 export default function PropFirmSection() {
   return (
-    <section className="flex flex-col gap-5">
+    <section className="relative flex flex-col gap-5">
+      <HeroTrendGraph />
       <div>
-        <h2 className="font-display mb-2 text-3xl font-extrabold text-(--pink) md:text-4xl">
+        <h2 className="font-display mb-2 inline-block bg-linear-to-r from-[#ffd4e8] via-[#ff8ec2] to-[#ff4c9b] bg-clip-text text-3xl font-extrabold text-transparent md:text-5xl">
           Funded Friday
         </h2>
-        <p className="mb-4 max-w-xl text-base text-(--ink)">
+        <p className="mb-4 max-w-xl text-base text-(--ink) md:text-lg">
           No capital of your own? Trade a{" "}
           <strong className="font-bold">funded account</strong>. Our community
           gets <strong className="font-bold">10% off</strong> at Funded Friday
@@ -42,30 +43,33 @@ export default function PropFirmSection() {
       </div>
 
       <div className="surface-card p-5">
-        <span className="mb-4 inline-block rounded-full bg-gradient-to-r from-[#ff4c9b] to-[#9b55ec] px-3.5 py-1 text-[11px] font-extrabold tracking-wider text-white uppercase">
+        <span className="mb-4 inline-block rounded-full bg-linear-to-r from-[#ff4c9b] to-[#9b55ec] px-3.5 py-1 text-xs font-extrabold tracking-wider text-white uppercase">
           10% DISCOUNT FOR OUR COMMUNITY
         </span>
 
         <div className="mb-4 flex items-center gap-4">
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-(--pink)/50 bg-[#160b33] text-(--pink)">
+          <div className="surface-card flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-(--pink)/10 text-(--pink) border border-(--pink)/30">
             <MdTrendingUp className="text-4xl" />
           </div>
           <div>
-            <p className="text-[11px] font-extrabold tracking-widest text-(--pink) uppercase">
+            <p className="text-xs font-extrabold tracking-widest text-(--pink) uppercase">
               PROP FIRM
             </p>
-            <h3 className="font-display text-xl font-extrabold text-(--ink) md:text-2xl">
-              Don&apos;t have capital?{" "}
-              <span className="text-(--pink)">Get Funded Now!!</span>
+            <h3 className="font-display text-xl font-extrabold text-(--ink) md:text-3xl">
+              Don&apos;t have capital?
+              <br />
+              <span className="inline-block bg-linear-to-r from-[#ffd4e8] via-[#ff8ec2] to-[#ff4c9b] bg-clip-text text-transparent">
+                Get Funded Now!!
+              </span>
             </h3>
-            <p className="mt-1 text-xs text-(--muted)">
+            <p className="mt-1 text-sm text-(--muted)">
               Pass a challenge or start with instant funding, trade on MT5 and
               get paid every Friday by UPI, bank or crypto.
             </p>
           </div>
         </div>
 
-        <div className="mb-4 flex flex-wrap gap-2 text-xs font-semibold text-(--ink)">
+        <div className="mb-4 flex flex-wrap gap-2 text-sm font-semibold text-(--ink)">
           {[
             "$5K to $200K accounts",
             "Instant, 1-step, 2-step",
@@ -73,7 +77,7 @@ export default function PropFirmSection() {
           ].map((tag) => (
             <span
               key={tag}
-              className="rounded-lg border border-(--line) bg-white/[0.04] px-3 py-1.5"
+              className="rounded-lg border border-(--line) bg-white/4 px-3 py-1.5"
             >
               {tag}
             </span>
@@ -93,7 +97,7 @@ export default function PropFirmSection() {
           </a>
         </div>
 
-        <p className="mt-2.5 text-xs text-(--dim)">
+        <p className="mt-2.5 text-sm text-(--dim)">
           Use code ANISH10 at checkout.
         </p>
       </div>
@@ -122,7 +126,7 @@ export default function PropFirmSection() {
         ))}
       </div>
 
-      <p className="text-xs leading-relaxed text-(--dim)">
+      <p className="text-sm leading-relaxed text-(--dim)">
         Funded Friday is a prop firm, not a broker. You trade their capital
         under their rules. Trading carries risk and a challenge fee can be
         lost. This is not financial advice.

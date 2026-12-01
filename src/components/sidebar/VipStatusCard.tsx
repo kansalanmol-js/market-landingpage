@@ -74,8 +74,8 @@ export default function VipStatusCard({ market }: VipStatusCardProps) {
   };
 
   return (
-    <section className="surface-card border-(--pink)/50 p-5 shadow-[0_0_45px_rgba(255,89,182,0.14)]">
-      <h2 className="font-display mb-1 text-lg font-bold text-(--ink)">
+    <section className="surface-card bg-(--card)/60 border-(--pink)/50 p-5 animate-pink-boom">
+      <h2 className="font-display mb-1 text-md font-bold text-(--ink)">
         {tr("Check my VIP status")}
       </h2>
       <p className="mb-4 text-xs text-(--muted)">
@@ -92,17 +92,21 @@ export default function VipStatusCard({ market }: VipStatusCardProps) {
             <label className="mb-1.5 block text-xs font-semibold text-(--muted)">
               {tr("Your broker")}
             </label>
-            <div className="grid grid-cols-2 rounded-full border border-(--line) bg-[#140b2d]/80 p-1">
+            <div className="grid grid-cols-2 rounded-full border border-(--line) bg-[#140b2d]/80 p-1 ">
               {(["exness", "Zuperior"] as const).map((b) => (
                 <button
                   key={b}
                   type="button"
                   onClick={() => setBroker(b)}
-                  className={`cursor-pointer rounded-full py-2 text-sm font-bold transition ${
-                    broker === b
-                      ? "bg-gradient-to-r from-[#ff4c9b] to-[#e748b9] text-white shadow-sm"
+                  // className={`cursor-pointer rounded-full py-1 text-2xl font-bold transition flex justify-center items-center ${
+                  //   broker === b
+                  //     ? "bg-linear-to-r from-[#ff4c9b] to-[#e748b9] text-white shadow-sm"
+                  //     : "text-(--muted) hover:text-(--ink)"
+                  // }`}
+                  className={`flex h-9 cursor-pointer items-center text-xl justify-center rounded-full leading-none transition ${broker === b
+                      ? "bg-linear-to-r from-[#ff4c9b] to-[#e748b9] text-white shadow-[0_0_16px_rgba(255,76,155,0.45)]"
                       : "text-(--muted) hover:text-(--ink)"
-                  }`}
+                    }`}
                 >
                   {b}
                 </button>
@@ -134,7 +138,7 @@ export default function VipStatusCard({ market }: VipStatusCardProps) {
         </button>
 
         {feedback && (
-          <p className="rounded-xl border border-(--line) bg-white/[0.04] p-3 text-xs leading-relaxed text-(--muted)">
+          <p className="rounded-xl border border-(--line) bg-white/4 p-3 text-xs leading-relaxed text-(--muted)">
             {feedback}
           </p>
         )}

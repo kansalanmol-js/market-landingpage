@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { FaApple, FaCheck, FaGooglePlay } from "react-icons/fa";
+import { FaApple, FaGooglePlay } from "react-icons/fa";
 import {
   MdArrowDownward,
   MdKeyboardArrowDown,
@@ -9,12 +9,13 @@ import {
   MdVideocam,
 } from "react-icons/md";
 import { useLanguage } from "../../context/LanguageContext";
-import {
+import HeroTrendGraph, {
   BenefitCard,
   CopyBox,
   TelegramPill,
   ZoomCard,
 } from "../ui/MarketBlocks";
+import { GoInfo } from "react-icons/go";
 
 type Broker = "Exness" | "Zuperior";
 
@@ -92,23 +93,22 @@ function StepItem({
         className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 text-left"
       >
         <div className="flex items-center gap-3.5">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#ff59b6] to-[#9b55ec] text-sm font-extrabold text-white">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-[#ff59b6] to-[#9b55ec] text-md font-extrabold text-white">
             {num}
           </span>
           <div>
             <p className="text-base font-bold text-(--ink)">{title}</p>
-            <p className="text-xs text-(--muted)">{subtitle}</p>
+            <p className="text-sm text-(--muted)">{subtitle}</p>
           </div>
         </div>
         <MdKeyboardArrowDown
-          className={`shrink-0 text-2xl text-(--muted) transition-transform ${
-            isOpen ? "rotate-180" : ""
-          }`}
+          className={`shrink-0 text-2xl text-(--muted) transition-transform ${isOpen ? "rotate-180" : ""
+            }`}
         />
       </button>
 
       {isOpen && (
-        <div className="border-t border-(--line) px-5 pt-4 pb-5">
+        <div className="border-t border-(--line) px-5 pt-4 pb-5 ml-14">
           {children}
         </div>
       )}
@@ -125,32 +125,12 @@ export default function ForexSection() {
   const toggle = (n: number) => setOpenStep((prev) => (prev === n ? 0 : n));
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-4">
       {/* Hero */}
-      <section className="relative overflow-hidden py-2">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 420 120"
-          className="pointer-events-none absolute top-0 right-0 h-32 w-80 opacity-45"
-          fill="none"
-        >
-          <defs>
-            <linearGradient id="heroLine" x1="0" y1="120" x2="420" y2="10">
-              <stop offset="0%" stopColor="#ff8a4c" stopOpacity="0" />
-              <stop offset="50%" stopColor="#fbbf24" stopOpacity="0.6" />
-              <stop offset="100%" stopColor="#fde047" stopOpacity="0.95" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M10 108 L75 94 L125 99 L185 72 L240 78 L305 42 L355 48 L404 16"
-            stroke="url(#heroLine)"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <circle cx="404" cy="16" r="5" fill="#fde047" opacity="0.9" />
-          <circle cx="404" cy="16" r="11" stroke="#fde047" strokeOpacity="0.35" />
-        </svg>
+      <section className="relative py-2">
+
+       <HeroTrendGraph />
+
 
         <p className="relative z-10 mb-5 max-w-xl text-base leading-relaxed text-(--ink) md:text-lg">
           {tr(
@@ -166,7 +146,7 @@ export default function ForexSection() {
               href={pill.href}
               target="_blank"
               rel="noreferrer"
-              className={`inline-flex items-center rounded-full px-5 py-2.5 text-sm font-bold shadow-sm transition hover:-translate-y-0.5 ${pill.className}`}
+              className={`inline-flex items-center rounded-full px-3 py-2 text-md font-bold shadow-sm transition hover:-translate-y-0.5 ${pill.className}`}
             >
               {pill.label}
             </a>
@@ -179,7 +159,7 @@ export default function ForexSection() {
         <p className="mb-1 text-xs font-extrabold tracking-[0.18em] text-(--pink) uppercase">
           {tr("Free for every member")}
         </p>
-        <h2 className="font-display mb-4 text-xl font-bold text-(--ink) md:text-2xl">
+        <h2 className="font-display mb-4 text-xl font-bold text-(--ink) md:text-3xl">
           {tr("VIP Exclusive Benefits")}
         </h2>
 
@@ -214,43 +194,44 @@ export default function ForexSection() {
           isOpen={openStep === 1}
           onToggle={() => toggle(1)}
         >
-          <p className="mb-2 text-[11px] font-extrabold tracking-[0.16em] text-(--dim) uppercase">
-            {tr("Select broker")}
-          </p>
+          <div className="mb-4 flex flex-wrap items-center gap-4">
+            <p className="shrink-0 text-xs font-extrabold tracking-[0.16em] text-(--dim) uppercase">
+              {tr("Select broker")}
+            </p>
 
-          <div className="mb-4 grid grid-cols-2 rounded-xl border border-(--line) bg-[#140b2d]/70 p-1">
-            {(["Exness", "Zuperior"] as Broker[]).map((b) => (
-              <button
-                key={b}
-                type="button"
-                onClick={() => {
-                  setBroker(b);
-                  setShowPartner(false);
-                }}
-                className={`cursor-pointer rounded-lg py-2 text-sm font-bold transition ${
-                  broker === b
-                    ? "bg-gradient-to-r from-[#ff4c9b] to-[#9b55ec] text-white"
+            <div className="inline-flex items-center rounded-full border border-(--line) bg-[#140b2d]/80 p-1">
+              {(["Exness", "Zuperior"] as Broker[]).map((b) => (
+                <button
+                  key={b}
+                  type="button"
+                  onClick={() => {
+                    setBroker(b);
+                    setShowPartner(false);
+                  }}
+                  className={`flex h-8 cursor-pointer items-center justify-center rounded-full px-5 leading-none transition ${broker === b
+                    ? "bg-linear-to-r from-[#ff4c9b] to-[#e748b9] text-white ring-2 ring-[#ff59b6]/60 shadow-[0_0_16px_rgba(255,76,155,0.45)]"
                     : "text-(--muted) hover:text-(--ink)"
-                }`}
-              >
-                {b}
-              </button>
-            ))}
+                    }`}
+                >
+                  {b}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <a
               href={BROKERS[broker].register}
               target="_blank"
               rel="noreferrer"
-              className="fxbtn inline-flex items-center px-5 py-2.5 text-sm"
+              className="fxbtn inline-flex items-center justify-center px-5 py-2.5 text-sm"
             >
               {tr("New Registration")}
             </a>
             <button
               type="button"
               onClick={() => setShowPartner((p) => !p)}
-              className="cursor-pointer rounded-xl border border-(--line) bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-(--ink) hover:border-(--pink)/60"
+              className="fxbtn-ghost cursor-pointer rounded-xl border border-(--line) bg-white/4 px-4 py-2.5 text-sm font-semibold text-(--ink)"
             >
               {tr(`Already on ${broker}? Change Partner`)}
             </button>
@@ -275,12 +256,13 @@ export default function ForexSection() {
           isOpen={openStep === 2}
           onToggle={() => toggle(2)}
         >
-          <div className="flex flex-wrap gap-3">
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <a
               href={BROKERS.Exness.deposit}
               target="_blank"
               rel="noreferrer"
-              className="fxbtn inline-flex items-center px-5 py-2.5 text-sm"
+              className="fxbtn inline-flex items-center justify-center px-5 py-2.5 text-sm"
             >
               {tr("Deposit on Exness")}
             </a>
@@ -288,11 +270,12 @@ export default function ForexSection() {
               href={BROKERS.Zuperior.deposit}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center rounded-xl border border-(--line) bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-(--ink) hover:border-(--pink)/60"
+              className="fxbtn-ghost inline-flex items-center justify-center cursor-pointer rounded-xl border border-(--line) bg-white/4 px-4 py-2.5 text-sm font-semibold text-(--ink)"
             >
               {tr("Deposit on Zuperior")}
             </a>
           </div>
+          <p className="text-sm mt-2">The money stays in your own account. To keep VIP, your account must stay funded with $15 or more and be genuinely active. If the account has no funds and no activity, the membership will expire automatically.</p>
         </StepItem>
 
         <StepItem
@@ -302,18 +285,24 @@ export default function ForexSection() {
           isOpen={openStep === 3}
           onToggle={() => toggle(3)}
         >
-          <ul className="mb-4 space-y-1.5 text-xs text-(--muted)">
-            {[
-              "Your Exness or Zuperior account is under our referral",
-              "Your MT5 account balance is $15 or more",
-              "Your account has regular trading activity",
-            ].map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <FaCheck className="shrink-0 text-(--green)" />
-                <span>{tr(item)}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="border border-(--pink)/50 bg-[#2a1236]/75 mb-4 rounded-lg px-4 py-3 text-sm ">
+            <span className="mb-1 font-bold inline-flex items-center gap-2">
+              <GoInfo className="text-(--pink)" />
+              {tr("Before you apply, make sure all these checks are complete:")}</span>
+            <ol className="mb-4 list-decimal space-y-1.5 pl-9 text-xs text-(--muted)">
+              {[
+                "Your Exness or Zuperior account is under our referral",
+                "Your MT5 account balance is $15 or more",
+                "Your account has regular trading activity",
+              ].map((item) => (
+                <li key={item}>{tr(item)}</li>
+              ))}
+            </ol>
+            <p className="pl-6 font-bold text-(--ink)">
+              {tr("Note: Membership of inactive accounts will expire automatically.")}
+            </p>
+          </div>
+
           <div className="flex flex-wrap gap-3">
             <a
               href="https://play.google.com"

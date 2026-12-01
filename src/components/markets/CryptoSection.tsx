@@ -1,15 +1,18 @@
 import { FaStar } from "react-icons/fa";
 import { MdCampaign } from "react-icons/md";
 import { useLanguage } from "../../context/LanguageContext";
-import { BenefitCard, NumberedCard, TelegramPill } from "../ui/MarketBlocks";
+import HeroTrendGraph, { BenefitCard, NumberedCard, TelegramPill } from "../ui/MarketBlocks";
 
 export default function CryptoSection() {
   const { tr } = useLanguage();
 
   return (
-    <section className="flex flex-col gap-6">
+    <section className="relative flex flex-col gap-6">
+
+      <HeroTrendGraph />
+
       <div>
-        <p className="mb-4 max-w-xl text-base leading-relaxed text-(--ink)">
+        <p className="mb-4 max-w-xl text-base leading-relaxed text-(--ink) md:text-xl">
           {tr(
             "Our dedicated Crypto VIP Community is coming soon. Get ready now: open your Coinbase account and join our free Crypto Telegram."
           )}
@@ -65,7 +68,7 @@ export default function CryptoSection() {
             href="https://t.me/boomingbullscompany"
             target="_blank"
             rel="noreferrer"
-            className="flex w-full items-center justify-center rounded-xl border border-(--line) bg-[#140b2d]/60 py-2.5 text-sm font-bold text-(--ink) hover:border-(--pink)/60"
+            className="fxbtn-ghost surface-card flex w-full items-center justify-center   py-2.5 text-sm font-bold text-(--ink)"
           >
             {tr("Join Crypto Telegram")}
           </a>

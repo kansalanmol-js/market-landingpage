@@ -24,7 +24,7 @@ export default function MarketTabs({ active, onChange }: MarketTabsProps) {
         {tr("CHOOSE YOUR MARKET")}
       </p>
 
-      <div className="grid w-full grid-cols-4 items-center gap-1 rounded-full border border-(--pink)/50 bg-white/[0.03] p-1.5 backdrop-blur-md md:inline-flex md:w-auto md:gap-1.5">
+      <div className="grid w-full grid-cols-4 items-center  rounded-full border border-(--pink)/50 bg-(--card)  md:p-1 p-1 backdrop-blur-md md:inline-flex md:w-auto md:gap-1.5 shadow-[0_0_18px_rgba(237,92,169,0.34),inset_0_1px_0_rgba(255,255,255,0.38)]">
         {MARKETS.map((market) => {
           const isActive = active === market;
           return (
@@ -32,11 +32,10 @@ export default function MarketTabs({ active, onChange }: MarketTabsProps) {
               key={market}
               type="button"
               onClick={() => onChange(market)}
-              className={`flex h-full cursor-pointer items-center justify-center rounded-full px-2 py-2 text-center text-[11px] leading-tight font-bold tracking-wide transition md:px-4 md:py-1.5 md:text-xs md:whitespace-nowrap ${
-                isActive
-                  ? "bg-gradient-to-r from-[#ff4c9b] to-[#9b55ec] text-white shadow-sm"
+              className={`relative flex h-full cursor-pointer items-center justify-center overflow-hidden rounded-full px-3 py-0.5 text-center text-[11px] leading-tight font-bold tracking-wide md:px-4 md:py-2 md:text-xs md:whitespace-nowrap ${isActive
+                  ? "border border-[#ffa3d7]/50 bg-linear-to-r from-[#ed5ca9] via-[#bf6ef0] to-[#8c62f5] text-white shadow-[0_0_18px_rgba(237,92,169,0.34),inset_0_1px_0_rgba(255,255,255,0.38)]"
                   : "text-(--muted) hover:text-(--ink)"
-              }`}
+                }`}
             >
               {market}
             </button>

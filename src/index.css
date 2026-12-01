@@ -45,14 +45,14 @@
   min-height: 100vh;
   background-color: #0a0514;
   background-image:
-    radial-gradient(circle at 12% 28%, rgba(96, 58, 180, 0.22) 0%, transparent 45%),
-    radial-gradient(circle at 90% 25%, rgba(255, 89, 182, 0.20) 0%, transparent 44%),
-    linear-gradient(90deg, #0d0720 0%, #0a0514 45%, #1d0e2f 100%);
+    radial-gradient(circle at 5% 48%, rgba(81, 44, 161, 0.521) 0%, rgba(96, 58, 180, 0.08) 25%, transparent 58%),
+    radial-gradient(ellipse 135% 100% at 94% 6%, rgba(255, 89, 182, 0.34) 0%, rgba(255, 89, 182, 0.12) 42%, transparent 78%),
+    linear-gradient(90deg, #0d0720 0%, #0a0514 45%, #180c29 100%);
   background-attachment: fixed;
 }
 
 /* Primary gradient CTA button */
-.fxbtn {
+/* .fxbtn {
   background: linear-gradient(112deg, #ff4c9b 0%, #e748b9 45%, #9b55ec 100%);
   background-size: 200% 100%;
   border-radius: 12px;
@@ -70,6 +70,51 @@
   background-position: 100% 0;
   transform: translateY(-1px);
   box-shadow: 0 8px 24px rgba(255, 76, 155, 0.32);
+} */
+
+
+@layer components {
+  .fxbtn {
+    @apply relative overflow-hidden rounded-xl min-h-[46px] font-bold text-white transition-all duration-300;
+    background-image:
+      radial-gradient(110% 45% at 50% 106%, rgba(255, 224, 245, 0.35) 0%, rgba(255, 224, 245, 0) 65%),
+      linear-gradient(180deg, rgba(130, 92, 255, 0.32) 0%, rgba(103, 68, 235, 0.45) 100%),
+      linear-gradient(112deg, #ff4c9b 0%, #e748b9 45%, #9b55ec 100%);
+    background-size:
+      100% 22%,
+      100% 20%,
+      200% 100%;
+    background-position:
+      center bottom,
+      center bottom,
+      0% 0%;
+    background-repeat: no-repeat;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+
+  .fxbtn:hover {
+    @apply -translate-y-px;
+    background-position:
+      center bottom,
+      center bottom,
+      100% 0%;
+    box-shadow: 0 8px 24px rgba(255, 76, 155, 0.32);
+  }
+}
+
+@layer components {
+  .fxbtn-ghost {
+    @apply cursor-pointer rounded-xl border border-(--line) bg-white/4 px-4 py-2.5 text-sm font-semibold text-(--ink) transition-all duration-300;
+  }
+
+  .fxbtn-ghost:hover {
+    border-color: #f24ca8;
+    background-image: linear-gradient(90deg, #432182 0%, #5b2274 52%, #742362 100%);
+    color: #ffffff;
+    box-shadow:
+      0 0 16px rgba(242, 76, 168, 0.25),
+      inset 0 1px 0 rgba(255, 160, 218, 0.25);
+  }
 }
 
 /* Translucent glass card styling */
@@ -101,4 +146,22 @@
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+
+/* boom animation */
+
+@keyframes pink-boom {
+  0%, 100% {
+    box-shadow: 0 0 35px rgba(255, 89, 182, 0.14);
+    border-color: rgba(255, 89, 182, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 65px 8px rgba(255, 89, 182, 0.34);
+    border-color: rgba(255, 89, 182, 0.85);
+  }
+}
+
+.animate-pink-boom {
+  animation: pink-boom 3s ease-in-out infinite;
 }

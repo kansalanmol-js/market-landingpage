@@ -1,6 +1,7 @@
 import { useLanguage } from "../context/LanguageContext";
+import type { MarketType } from "./MarketTabs";
 
-export default function Header() {
+export default function Header({ market }: { market: MarketType }) {
   const { lang, toggleLang, tr } = useLanguage();
 
   return (
@@ -17,8 +18,11 @@ export default function Header() {
           <p className="text-[10px] font-extrabold tracking-[0.22em] text-(--pink) uppercase">
             {tr("Welcome to the")}
           </p>
-          <p className="font-display text-base font-bold tracking-tight text-(--ink) md:text-lg">
-            {tr("Market Genius Community")}
+          <p className="font-display text-base font-bold tracking-tight text-(--ink) md:text-xl">
+            {market === "FOREX" && "Market Genius Community"}
+            {market === "CRYPTO" && "Crypto Market Community"}
+            {market === "INDIAN MARKET" && "Indian Market Community"}
+            {market === "PROP FIRM" && "Prop Firm Community"}
           </p>
         </div>
       </div>
@@ -26,7 +30,7 @@ export default function Header() {
       <button
         type="button"
         onClick={toggleLang}
-        className="cursor-pointer rounded-full border border-(--line) bg-(--card) px-4 py-1.5 text-xs font-semibold text-(--ink) transition hover:border-(--pink)/60 hover:bg-(--card2)"
+        className="cursor-pointer rounded-full border border-(--line) bg-(--night) px-3 pt-1.25 pb-1 text-xs font-semibold text-(--ink) transition hover:border-(--pink)/60 hover:bg-(--card2)"
       >
         {lang === "en" ? "हिन्दी" : "English"}
       </button>
